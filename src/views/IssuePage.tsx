@@ -7,6 +7,7 @@ import { IssueProps, IssueRequest } from '../types/IssueState';
 import IssueWizard from '../components/IssueWizard';
 
 import PolkaBTCImg from '../assets/img/polkabtc/PolkaBTC_black.png';
+import IssueRequests from '../components/IssueRequests';
 
 // class IssuePage extends Component<AppState & RouteComponentProps, IssueProps> {
 class IssuePage extends Component<AppState, IssueProps> {
@@ -73,11 +74,14 @@ class IssuePage extends Component<AppState, IssueProps> {
                 <h5 className="text-muted">DOT balance: { balanceDOT }</h5>
               </Col>
             </Row>
-            <Row className="mt-5">
+            <Row className="mt-5 mb-5">
               <Col className="mt-2" xs="12" sm={{ span: 4, offset: 4 }}>
                 <Button variant="outline-dark" size="lg" block onClick={this.handleShow}>Request PolkaBTC</Button>
               </Col>
             </Row>
+
+            <IssueRequests {...this.state} />
+
             <Modal show={this.state.showWizard} onHide={this.handleClose}>
               <IssueWizard {...this.state} handleClose={this.handleClose}/>
             </Modal>
