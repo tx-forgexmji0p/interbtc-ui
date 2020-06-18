@@ -1,8 +1,10 @@
 import React, { Component } from 'react';
 
-import { IssueProps } from "../types/IssueState";
+import { IssueProps, IssueRequest } from "../types/IssueState";
+import { Table } from 'react-bootstrap';
+import {shortAddress, shortTxId} from '../utils/utils';
+import { FaCheck, FaHourglass } from 'react-icons/fa';
 
-// TODO: create a table component to display current issue requests
 class IssueRequests extends Component<IssueProps, {}> {
   constructor(props: IssueProps) {
     super(props);
@@ -11,7 +13,36 @@ class IssueRequests extends Component<IssueProps, {}> {
   render(){
     return(
       <div>
-        <h5>Placeholder</h5>
+        <Table hover responsive size={"md"}>
+            <thead>
+                <tr>
+                    <th>Issue ID</th>
+                    <th>Amount</th>
+                    <th>Creation</th>
+                    <th>Vault BTC Address</th>
+                    <th>BTC Transaction</th>
+                    <th>Confirmations</th>
+                    <th>Complete</th>
+                </tr>
+            </thead>
+            <tbody>
+              {
+                this.props.issueRequests.map((request) => {
+                  return (
+                    <tr>
+                      <td>{request.id}</td>
+                      <td>{request.amount}</td>
+                      <td>{request.creation}</td>
+                      <td>{shortAddress(request.vaultAddress)}</td>
+                      <td>{shortTxId(request.btcTx)}</td>
+                      <td>{request.confirmations}</td>
+                      <td>{request.completed ? <FaCheck></FaCheck> :<FaHourglass></FaHourglass>}</td>
+                  </tr>
+                  );
+                })
+              }
+            </tbody>
+        </Table>
       </div>
     )
   }
