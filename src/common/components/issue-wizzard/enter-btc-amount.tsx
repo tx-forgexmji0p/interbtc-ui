@@ -8,9 +8,9 @@ interface EnterBTCAmountProps {
     handleChange: () => void
 }
 
-export default function EnterBTCAmount(props: IssueWizardProps | EnterBTCAmountProps){
+export default function EnterBTCAmount(props: IssueWizardProps | EnterBTCAmountProps) {
     // const [amountBTC,setAmountBTC] = useState(props.amountBTC);
-  
+
     // const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     //   // FIXME: this should also update the amountPolkaBTC in the parent
     //   let { name, value } = event.target;
@@ -22,17 +22,17 @@ export default function EnterBTCAmount(props: IssueWizardProps | EnterBTCAmountP
         return null
     }
 
-    return(
-    <FormGroup>
-        <p>How much BTC to you want to receive in PolkaBTC?</p>
-        <FormControl
-        id="amountBTC"
-        name="amountBTC"
-        type="string"
-        value={props.amountBTC}
-        onChange={props.handleChange}
-        />
-    </FormGroup>
+    return (
+        <FormGroup>
+            <p>Please enter the amount of BTC you want to receive in PolkaBTC.</p>
+            <FormControl
+                id="amountBTC"
+                name="amountBTC"
+                type="string"
+                value={props.amountBTC}
+                onChange={props.handleChange}
+            />
+        </FormGroup>
     )
-    
-  }
+
+}
