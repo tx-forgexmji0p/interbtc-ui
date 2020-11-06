@@ -1,16 +1,11 @@
 version: "3.8"
 services:
-  nginx:
-    image: "nginx:latest"
-    ports:
-      - "8081:80"
   polkabtc:
     image: "registry.gitlab.com/interlay/btc-parachain:dev"
     command:
       - btc-parachain
       - --ws-external
       - --dev
-    # network_mode: host
     ports:
       - "9944:9944"
   bitcoind:
@@ -22,13 +17,11 @@ services:
       - -rpcallowip=0.0.0.0/0
       - -rpcuser=rpcuser
       - -rpcpassword=rpcpassword
-      # - -debug
-    # network_mode: host
     ports:
       - "18443:18443"
   staked-relayer:
     # TODO: add health check
-    image: "registry.gitlab.com/interlay/polkabtc-clients:staked-relayer-latest"
+    image: "registry.gitlab.com/interlay/polkabtc-clients:staked-relayer-dev"
     command:
       - /bin/sh
       - -c
@@ -41,11 +34,10 @@ services:
       BITCOIN_RPC_USER: rpcuser
       BITCOIN_RPC_PASS: rpcpassword
       RUST_LOG: info
-    # network_mode: host
     ports:
       - "3030:3030"
   oracle:
-    image: "registry.gitlab.com/interlay/polkabtc-clients:oracle-latest"
+    image: "registry.gitlab.com/interlay/polkabtc-clients:oracle-dev"
     command:
       - /bin/sh
       - -c
@@ -53,9 +45,10 @@ services:
         echo "Sleeping..."
         sleep 5
         oracle --polka-btc-url 'ws://polkabtc:9944'
-    # network_mode: host
+    environment:
+      RUST_LOG: info
   vault:
-    image: "registry.gitlab.com/interlay/polkabtc-clients:vault-latest"
+    image: "registry.gitlab.com/interlay/polkabtc-clients:vault-dev"
     command:
       - /bin/sh
       - -c
@@ -68,6 +61,5 @@ services:
       BITCOIN_RPC_USER: rpcuser
       BITCOIN_RPC_PASS: rpcpassword
       RUST_LOG: info
-    # network_mode: host
     ports:
       - "3031:3031"
