@@ -53,6 +53,7 @@ export default function RequestConfirmation() {
                 amountBTC: amountBTC,
                 creation: issueRequest.opentime.toString(),
                 vaultBTCAddress: vaultBtcAddress,
+                vaultDOTAddress: vaultDotAddress,
                 btcTxId: "",
                 fee: fee,
                 griefingCollateral,

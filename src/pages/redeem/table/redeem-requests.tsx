@@ -13,16 +13,11 @@ import {
 import { toast } from "react-toastify";
 import BitcoinTransaction from "../../../common/components/bitcoin-links/transaction";
 import BitcoinAddress from "../../../common/components/bitcoin-links/address";
-import { FEEDBACK_MODAL_DISPLAY_DELAY_MS } from "../../../constants";
 import { useTranslation } from 'react-i18next';
 import ReimburseModal from "../reimburse-modal/reimburse-modal";
 
 
-export interface RedeemRequestsProps {
-    handleShowFeedbackModal: () => void;
-}
-
-export default function RedeemRequests(props: RedeemRequestsProps) {
+export default function RedeemRequests() {
     const { polkaBtcLoaded, address } = useSelector((state: StoreType) => state.general);
     const redeemRequests = useSelector((state: StoreType) => state.redeem.redeemRequests).get(address);
     const { transactionListeners } = useSelector((state: StoreType) => state.redeem);
@@ -73,7 +68,6 @@ export default function RedeemRequests(props: RedeemRequestsProps) {
             // }
         }
         if (request.completed) {
-            setTimeout(props.handleShowFeedbackModal, FEEDBACK_MODAL_DISPLAY_DELAY_MS);
             return <FaCheck></FaCheck>;
         } else {
             return <FaHourglass></FaHourglass>;
