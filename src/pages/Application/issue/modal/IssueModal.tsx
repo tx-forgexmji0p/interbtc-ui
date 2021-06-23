@@ -4,7 +4,7 @@ import { Modal } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 
-import BTCPaymentPendingStatus from '../BTCPaymentPendingStatus';
+import BTCPaymentPendingStatusUI from '../BTCPaymentPendingStatusUI';
 import IssueRequestStatusUI from './IssueRequestStatusUI';
 import WhoopsStatusUI from './WhoopsStatusUI';
 import PriceInfo from '../../PriceInfo';
@@ -22,37 +22,42 @@ import {
 import { ReactComponent as BitcoinLogoIcon } from 'assets/img/bitcoin-logo.svg';
 import { ReactComponent as CloseIcon } from 'assets/img/icons/close.svg';
 
-type IssueModalProps = {
+interface Props {
   open: boolean;
   onClose: () => void;
+}
+
+const renderModalStatusPanel = (request: IssueRequest) => {
+  switch (request.status) {
+  case IssueRequestStatus.PendingWithBtcTxNotFound: {
+    return <BTCPaymentPendingStatusUI request={request} />;
+  }
+  case IssueRequestStatus.RequestedRefund: {
+    return <WhoopsStatusUI request={request} />;
+  }
+  default: {
+    return <IssueRequestStatusUI request={request} />;
+  }
+  }
 };
 
-const IssueModal = (props: IssueModalProps): JSX.Element => {
-  const { address, prices } = useSelector((state: StoreType) => state.general);
+const IssueModal = ({
+  open,
+  onClose
+}: Props): JSX.Element => {
+  const {
+    address,
+    prices
+  } = useSelector((state: StoreType) => state.general);
   const selectedIdRequest = useSelector((state: StoreType) => state.issue.id);
   const userIssueRequests = useSelector((state: StoreType) => state.issue.issueRequests).get(address) || [];
   const request = userIssueRequests.filter(request => request.id === selectedIdRequest)[0];
   const { t } = useTranslation();
 
-  const renderModalStatusPanel = (request: IssueRequest) => {
-    switch (request.status) {
-    case IssueRequestStatus.PendingWithBtcTxNotFound: {
-      return <BTCPaymentPendingStatus request={request} />;
-    }
-    case IssueRequestStatus.RequestedRefund: {
-      return <WhoopsStatusUI request={request} />;
-    }
-    default: {
-      return <IssueRequestStatusUI request={request} />;
-    }
-    }
-  };
-
   return (
     <Modal
-      className='issue-modal'
-      show={props.open}
-      onHide={props.onClose}
+      show={open}
+      onHide={onClose}
       size='xl'>
       {request && (
         <>
@@ -77,7 +82,7 @@ const IssueModal = (props: IssueModalProps): JSX.Element => {
               'top-3',
               'right-3'
             )}
-            onClick={props.onClose}>
+            onClick={onClose}>
             <CloseIcon
               width={18}
               height={18}
@@ -166,6 +171,7 @@ const IssueModal = (props: IssueModalProps): JSX.Element => {
                     )} />
                 </div>
                 <div className='space-y-4'>
+                  {/* TODO: could componentize */}
                   <div
                     className={clsx(
                       'flex',
@@ -220,7 +226,7 @@ const IssueModal = (props: IssueModalProps): JSX.Element => {
                   <span className='text-textSecondary'>{t('issue_page.fully_decentralized')}</span>
                 </p>
               </div>
-              <div>{renderModalStatusPanel(request)}</div>
+              <>{renderModalStatusPanel(request)}</>
             </div>
           </Modal.Body>
         </>
