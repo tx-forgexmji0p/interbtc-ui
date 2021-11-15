@@ -1,6 +1,6 @@
 const query = (where?: string): string => `
   {
-    issuesConnection(orderBy: id_ASC, where: {status_eq: Completed ${where ? `, ${where}` : ''}}) {
+    issuesConnection(orderBy: id_ASC, where: {${where ? `, ${where}` : ''}}) {
       totalCount
     }
   }
