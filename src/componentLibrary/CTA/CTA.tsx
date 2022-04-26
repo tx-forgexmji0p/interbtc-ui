@@ -7,7 +7,6 @@ interface CTAProps extends React.ComponentPropsWithRef<'button'> {
   fullWidth?: boolean;
 }
 
-// TODO: variant which renders an anchor, not a button
 const CTA = forwardRef<HTMLButtonElement, CTAProps>(({
   disabled = false,
   variant,
@@ -40,7 +39,7 @@ const CTA = forwardRef<HTMLButtonElement, CTAProps>(({
   </SecondaryCTA>
 ));
 
-CTA.displayName = 'Button';
+CTA.displayName = 'CTA';
 
 export { CTA };
 export type { CTAProps };
