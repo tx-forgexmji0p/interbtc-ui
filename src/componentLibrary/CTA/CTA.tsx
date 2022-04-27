@@ -17,6 +17,7 @@ const CTA = forwardRef<HTMLButtonElement, CTAProps>(({
   ...rest
 }, ref): JSX.Element => variant === 'primary' ? (
   <PrimaryCTA
+    as='button'
     fullWidth={fullWidth}
     disabled={disabled}
     ref={ref}
@@ -27,6 +28,7 @@ const CTA = forwardRef<HTMLButtonElement, CTAProps>(({
   </PrimaryCTA>
 ) : (
   <SecondaryCTA
+    as='button'
     fullWidth={fullWidth}
     disabled={disabled}
     ref={ref}
@@ -37,7 +39,7 @@ const CTA = forwardRef<HTMLButtonElement, CTAProps>(({
   </SecondaryCTA>
 ));
 
-CTA.displayName = 'Button';
+CTA.displayName = 'CTA';
 
 export { CTA };
 export type { CTAProps };
