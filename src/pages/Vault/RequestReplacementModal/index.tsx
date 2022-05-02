@@ -120,7 +120,7 @@ const RequestReplacementModal = ({
           <p>
             {t('vault.withdraw_your_collateral')}
           </p>
-          <p>{t('vault.your_have')}</p>
+          <p>{t('vault.you_have')}</p>
           <p>
             {displayMonetaryAmount(lockedDot)} {COLLATERAL_TOKEN_SYMBOL}
           </p>
