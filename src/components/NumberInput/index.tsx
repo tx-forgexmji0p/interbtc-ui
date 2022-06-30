@@ -1,3 +1,4 @@
+// ray test touch <<
 import * as React from 'react';
 import InterlayInput, { Props as InterlayInputProps } from 'components/UI/InterlayInput';
 
@@ -7,8 +8,8 @@ const disableChangeOnWheel = (event: MouseEvent) => {
   event.preventDefault();
 };
 
-type Ref = HTMLInputElement;
-const NumberInput = React.forwardRef<Ref, InterlayInputProps>(
+// TODO: replace its use cases with `src\component-library\NumberInput`
+const NumberInput = React.forwardRef<HTMLInputElement, Props>(
   (props, ref): JSX.Element => {
     const inputParent = React.useRef<HTMLDivElement | null>(null);
 
@@ -44,3 +45,4 @@ NumberInput.displayName = 'NumberInput';
 export type Props = InterlayInputProps;
 
 export default NumberInput;
+// ray test touch >>
